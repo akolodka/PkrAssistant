@@ -19,9 +19,8 @@ if (app.Environment.IsDevelopment())
     app.UseSwaggerUI();
 
     app.MapUtcEndpoint();
+    app.MapExcelEndpoint();
 }
-
-app.MapExcelEndpoint();
 
 app.UseMiddleware<RequestTimingMiddleware>();
 

@@ -3,7 +3,10 @@ using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Routing;
 using Microsoft.Extensions.Logging;
 using PkrAssistant.Api.Extensions;
+using PkrAssistant.Application.ProtocolAssembly;
 using System;
+using System.Collections.Generic;
+using System.Threading.Tasks;
 
 namespace PkrAssistant.Api.Endpoints;
 
@@ -32,6 +35,35 @@ public static class DebugEndpoints
                  requestMethod,
                  path,
                  DateTime.UtcNow.AsRuTime());
+        });
+    }
+
+    public static void MapExcelEndpoint(this IEndpointRouteBuilder app)
+    {
+        var group = app.MapGroup(RouteGroup);
+
+        group.MapGet("/excel-file", async Task<IResult> (IProtocolAssemblyService service) =>
+        {
+            // Достаточно для интеграционного тестирования
+            var request = new AssemblyRequest(Guid.Empty, new List<Guid>());
+
+            var result = await service.AssembleAsync(request);
+
+            if (result.IsSuccess is false)
+            {
+                return TypedResults.Problem(
+                    title: "Некорректная сборка файла",
+                    detail: "Отсутствует контент файла",
+                    statusCode: StatusCodes.Status500InternalServerError);
+            }
+
+            // result.IsSuccess гарантирует, что FileContent не null
+            byte[] fileContent = result.FileContent!;
+
+            return TypedResults.File(
+                fileContent,
+                contentType: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+                fileDownloadName: "result.xlsx");
         });
     }
 }
