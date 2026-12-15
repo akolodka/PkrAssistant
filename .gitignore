@@ -28,6 +28,7 @@ db/password.txt
 appsettings.json
 appsettings.*.json
 !appsettings.template.json
+!appsettings.Development.json
 
 ## NuGet пакеты
 *.nupkg
