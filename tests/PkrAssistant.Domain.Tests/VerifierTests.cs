@@ -9,22 +9,22 @@ public class VerifierTests
     public static IEnumerable<object[]> VerifierTestData()
     {
         yield return new object[] { "Иванов", "Иван", "Инженер", "Иванович" };
-        yield return new object[] { "Петров", "Пётр", "Техник", null };
+        yield return new object[] { "Петров", "Пётр", "Техник", null! };
     }
 
     public static IEnumerable<object[]> InvalidTestData()
     {
         yield return new object[] { "" };
         yield return new object[] { " " };
-        yield return new object[] { null };
+        yield return new object[] { null! };
     }
 
     [Theory]
     [MemberData(nameof(VerifierTestData))]
     public void Constructor_WithValidData_CreatesVerifier(
-            string lastName, 
-            string firstName, 
-            string position, 
+            string lastName,
+            string firstName,
+            string position,
             string patronymic)
     {
         // Act
@@ -130,9 +130,9 @@ public class VerifierTests
     [Theory]
     [MemberData(nameof(VerifierTestData))]
     public void FromPersistence_RestoresVerifierWithSameId(
-        string lastName, 
-        string firstName, 
-        string position, 
+        string lastName,
+        string firstName,
+        string position,
         string patronymic)
     {
         // Arrange
