@@ -5,7 +5,7 @@ using System.Threading.Tasks;
 
 namespace PkrAssistant.Infrastructure.Fakes;
 
-public class FakeProtocolAssemblyService : IProtocolAssemblyService
+internal class FakeProtocolAssemblyService : IProtocolAssemblyService
 {
     // todo ВРЕМЕННО: заглушка под контракт, игнорирует request.
     // Реальная сборка происходит через ProtocolAssemblyService и ClosedXML
@@ -13,7 +13,7 @@ public class FakeProtocolAssemblyService : IProtocolAssemblyService
     {
         var filePath = Path.Combine(
             AppContext.BaseDirectory,
-            "TEMP", 
+            "TEMP",
             "example.xlsx");
 
         var fileContent = await File.ReadAllBytesAsync(filePath);
