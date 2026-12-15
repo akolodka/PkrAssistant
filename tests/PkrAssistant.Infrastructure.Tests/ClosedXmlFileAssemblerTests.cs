@@ -1,7 +1,6 @@
 ﻿using ClosedXML.Excel;
-using PkrAssistant.Infrastructure;
 
-namespace PkrAssistant.Tests;
+namespace PkrAssistant.Infrastructure.Tests;
 
 public class ClosedXmlFileAssemblerTests
 {
@@ -34,7 +33,7 @@ public class ClosedXmlFileAssemblerTests
         book.SaveAs(stream);
 
         var templateParts = stream.ToArray();
-        
+
         var assembler = new ClosedXmlFileAssembler();
 
         // Act
@@ -48,7 +47,7 @@ public class ClosedXmlFileAssemblerTests
         // Assert
         Assert.True(fileContent.Length > 0);
         Assert.Equal(referenceValue, readedValue);
-        
+
         // Для визуальной проверки
         // File.WriteAllBytes(@"C:\Users\akolodka\Desktop\test.xlsx", fileContent);
     }
@@ -77,7 +76,7 @@ public class ClosedXmlFileAssemblerTests
         using var secondStream = new MemoryStream();
         second.SaveAs(secondStream);
 
-        var templateParts = new [] { firstStream.ToArray(), secondStream.ToArray() };
+        var templateParts = new[] { firstStream.ToArray(), secondStream.ToArray() };
 
         var assembler = new ClosedXmlFileAssembler();
 
