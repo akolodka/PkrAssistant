@@ -9,7 +9,7 @@ namespace PkrAssistant.Infrastructure.Tests;
 
 public class VerifierRepositoryTests : IAsyncLifetime
 {
-    private SqliteConnection _connection = null!; // Чтобы убрать предупреждение CS8618
+    private SqliteConnection _connection = null!; // null! убирает предупреждение CS8618
     private AppDbContext _context = null!;
 
     public async Task InitializeAsync() // Выполняется перед каждым тестом
@@ -58,17 +58,17 @@ public class VerifierRepositoryTests : IAsyncLifetime
 
         var result = entities[0];
 
-        Assert.Equal(result.Id, verifier.Id);
-        Assert.Equal(result.FirstName, verifier.FirstName);
+        Assert.Equal(verifier.Id, result.Id);
+        Assert.Equal(verifier.FirstName, result.FirstName);
 
-        Assert.Equal(result.LastName, verifier.LastName);
-        Assert.Equal(result.Patronymic, verifier.Patronymic);
+        Assert.Equal(verifier.LastName, result.LastName);
+        Assert.Equal(verifier.Patronymic, result.Patronymic);
 
-        Assert.Equal(result.Position, verifier.Position);
+        Assert.Equal(verifier.Position, result.Position);
     }
 
     [Fact]
-    public async Task GetByIdAsync_WithExistsId_ReturnsVerifier()
+    public async Task GetByIdAsync_WithExistingId_ReturnsVerifier()
     {
         // Arrange
         var verifier = new VerifierEntity
@@ -91,17 +91,17 @@ public class VerifierRepositoryTests : IAsyncLifetime
         // Assert
         Assert.NotNull(result);
 
-        Assert.Equal(result.Id, verifier.Id);
-        Assert.Equal(result.FirstName, verifier.FirstName);
+        Assert.Equal(verifier.Id, result.Id);
+        Assert.Equal(verifier.FirstName, result.FirstName);
 
-        Assert.Equal(result.LastName, verifier.LastName);
-        Assert.Equal(result.Patronymic, verifier.Patronymic);
+        Assert.Equal(verifier.LastName, result.LastName);
+        Assert.Equal(verifier.Patronymic, result.Patronymic);
 
-        Assert.Equal(result.Position, verifier.Position);
+        Assert.Equal(verifier.Position, result.Position);
     }
 
     [Fact]
-    public async Task GetByIdAsync_WithNotExistId_ReturnNull()
+    public async Task GetByIdAsync_WithNotExistingId_ReturnsNull()
     {
         // Arrange
         var repo = new VerifierRepository(_context);
@@ -130,17 +130,18 @@ public class VerifierRepositoryTests : IAsyncLifetime
         await repo.AddAsync(verifier);
 
         // Assert
-        var entity = await _context.Set<VerifierEntity>()
-            .FindAsync(verifier.Id);
+        var result = await _context.Set<VerifierEntity>()
+            .AsNoTracking() // чтобы точно вернуть из БД, а не кеша
+            .FirstOrDefaultAsync(entity => entity.Id == verifier.Id);
 
-        Assert.NotNull(entity);
+        Assert.NotNull(result);
 
-        Assert.Equal(entity.Id, verifier.Id);
-        Assert.Equal(entity.FirstName, verifier.FirstName);
+        Assert.Equal(verifier.Id, result.Id);
+        Assert.Equal(verifier.FirstName, result.FirstName);
 
-        Assert.Equal(entity.LastName, verifier.LastName);
-        Assert.Equal(entity.Patronymic, verifier.Patronymic);
+        Assert.Equal(verifier.LastName, result.LastName);
+        Assert.Equal(verifier.Patronymic, result.Patronymic);
 
-        Assert.Equal(entity.Position, verifier.Position);
+        Assert.Equal(verifier.Position, result.Position);
     }
 }
