@@ -5,10 +5,10 @@ services:
     environment:
       - POSTGRES_DB=pkrassistant
       - POSTGRES_USER=akolodka
-      - POSTGRES_PASSWORD=mystrongpassword123!  
+      - POSTGRES_PASSWORD=mystrongpassword123!
     ports:
-      # Хост:Контейнер
-      - "5432:5432"  
+      # Хост:Контейнер, БД доступна только локально
+      - "127.0.0.1:5432:5432"
     volumes:
       - postgres_data:/var/lib/postgresql/data
 
