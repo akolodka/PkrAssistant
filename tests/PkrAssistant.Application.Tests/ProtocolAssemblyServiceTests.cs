@@ -7,7 +7,7 @@ using System.Linq;
 using System.Threading.Tasks;
 using Xunit.Abstractions;
 
-namespace PkrAssistant.Tests;
+namespace PkrAssistant.Application.Tests;
 
 public class ProtocolAssemblyServiceTests
 {
@@ -21,7 +21,7 @@ public class ProtocolAssemblyServiceTests
     [Fact]
     public async Task AssembleAsync_WithAllPartsPresent_ReturnsSuccessWithFileContent()
     {
-        // Assert: настройка зависимостей
+        // Arrange: настройка зависимостей
         var provider = new InMemoryTemplatePartProvider();
 
         var header = new HeaderTemplatePart(
@@ -50,14 +50,14 @@ public class ProtocolAssemblyServiceTests
         var metrological = new MetrologicalInspectionPart(
             departmentId: header.DepartmentId,
             fileName: "Метрологические характеристики",
-            fileContent: new byte[] {7, 8});
+            fileContent: new byte[] { 7, 8 });
 
         provider.AddPart(metrological);
 
         var footer = new FooterTemplatePart(
             departmentId: header.DepartmentId,
             fileName: "Подпись к шаблону поверки",
-            fileContent: new byte[] {9, 10});
+            fileContent: new byte[] { 9, 10 });
 
         provider.AddPart(footer);
 
@@ -87,13 +87,14 @@ public class ProtocolAssemblyServiceTests
         Assert.Null(result.ErrorMessage);
 
         Assert.Equal(
-            new byte[] { 1, 2, 3, 4, 5, 6, 7, 8, 9, 10},
+            new byte[] { 1, 2, 3, 4, 5, 6, 7, 8, 9, 10 },
             result.FileContent);
     }
 
     [Fact]
-    public async Task AssembleAsync_WithMissingTemplalteParts_ReturnsFailure()
+    public async Task AssembleAsync_WithMissingTemplateParts_ReturnsFailure()
     {
+        // Arrange
         var provider = new InMemoryTemplatePartProvider();
 
         var header = new HeaderTemplatePart(
@@ -142,15 +143,16 @@ public class ProtocolAssemblyServiceTests
     }
 
     [Fact]
-    public async Task AssembleAsync_WithEmptyFileConent_ReturnsFailure()
+    public async Task AssembleAsync_WithEmptyFileContent_ReturnsFailure()
     {
+        // Arrange
         var provider = new InMemoryTemplatePartProvider();
 
         var header = new HeaderTemplatePart(
             departmentId: Guid.NewGuid(),
             fileName: "Шапка шаблона",
-            fileContent: new byte[] {1,2});
-        
+            fileContent: new byte[] { 1, 2 });
+
         // Имитация "грязных" данных, пришедших из БД
         header.FileContent = Array.Empty<byte>();
 
@@ -195,6 +197,7 @@ public class ProtocolAssemblyServiceTests
     [Fact]
     public async Task AssembleAsync_WithMixedDepartmentIds_ReturnsFailure()
     {
+        // Arrange
         var provider = new InMemoryTemplatePartProvider();
 
         var header = new HeaderTemplatePart(
@@ -243,12 +246,12 @@ public class ProtocolAssemblyServiceTests
     [Fact]
     public async Task AssembleAsync_WithMissingRequiredPartTypes_ReturnsFailure()
     {
-        // Assert: настройка зависимостей
+        // Arrange: настройка зависимостей
         var provider = new InMemoryTemplatePartProvider();
 
         var header = new HeaderTemplatePart(
-            departmentId: Guid.NewGuid(), 
-            fileName: "Шапка шаблона", 
+            departmentId: Guid.NewGuid(),
+            fileName: "Шапка шаблона",
             fileContent: new byte[] { 1, 2 });
 
         provider.AddPart(header);
@@ -257,7 +260,7 @@ public class ProtocolAssemblyServiceTests
             departmentId: header.DepartmentId,
             measuringInstrumentId: Guid.NewGuid(),
             headerTemplatePartId: header.Id,
-            fileName: "Список эталонов шаблона", 
+            fileName: "Список эталонов шаблона",
             fileContent: new byte[] { 3, 4 });
 
         provider.AddPart(neck);
@@ -290,7 +293,7 @@ public class ProtocolAssemblyServiceTests
     [Fact]
     public async Task AssembleAsync_WithDuplicatePartTypes_ReturnsFailure()
     {
-        // Assert: настройка зависимостей
+        // Arrange: настройка зависимостей
         var provider = new InMemoryTemplatePartProvider();
 
         var header = new HeaderTemplatePart(
