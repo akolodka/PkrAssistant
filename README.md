@@ -30,32 +30,32 @@
 Инженерный каркас и тестовый стенд:
 
 - debug-эндпоинт /api/debug/excel-file,
-- FakeProtocolAssemblyService регистрируется в DI через конфиг-флаг UseFakeAssembly,
-- fixture TEMP/example.xlsx
+- сервис сборки документов FakeProtocolAssemblyService регистрируется в DI через конфиг-флаг UseFakeAssembly,
+- файловая заглушка TEMP/example.xlsx
 
 Реализовано:
 
-- слои и контракты, DI с конфиг-вилкой;
-- гейтинг диагностики, middleware/логирование;
-- схема и репозитории для Verifier/ProtocolForm: EF Core + PostgreSQL, миграции задают таблицы;
-продуктовый поток подключения к БД — в плане;
-- домен-тесты, app/infra — каркас;
-- docker.
+- слои и контракты, DI (доступ к БД, репозитории, заглушки);
+- диагностические эндпоинты в окружении разработки, middleware/логирование;
+- схема и репозитории для Verifier/ProtocolForm: EF Core + PostgreSQL, таблицы создаются миграциями;
+приложение БД не использует: сборка идёт через заглушку, продуктовые эндпоинты не используют pgsql;
+- тесты в областях: domain, app (частично), infrastructure;
+- БД в docker (compose).
 
 ## Направление движения
 
-- Реальная сборка через ClosedXML на контракте IProtocolAssemblyService.
-- Триггер снятия стенда: реальная сборка валидирована на тестовых частях →
-  удаление FakeProtocolAssemblyService, конфиг-вилки и debug-эндпоинта.
+- Сборка через ClosedXML на контракте IProtocolAssemblyService.
+- Удаление FakeProtocolAssemblyService, конфиг-флага UseFakeAssembly и debug-эндпоинта.
 - Продуктовый эндпоинт сборки из частей вместе с реальной сборкой.
 
 ## Архитектура
 
+Домен-центрическое направление зависимостей:
+
 - Domain независим.
-- Application → Domain.
-- Infrastructure → Application + Domain (реализует контракты Application).
-- Api → Application + Infrastructure, знание Infrastructure допустимо только в composition root (Program/AddInfrastructure); эндпоинты зависят от абстракций Application.
-- DIP (подмена реализации = смена регистрации).
+- Application => Domain.
+- Infrastructure => Application + Domain.
+- Api: эндпоинты зависят от абстракций Application, зависимость от Infrastructure только в composition root (DependencyInjection).
 
 ## Как запустить
 
@@ -67,11 +67,21 @@ docker compose up -d
 
 ### 2. Строка подключения
 
-Локальная dev-строка — в appsettings.Development.json; реальные/общие/prod — через user-secrets/env; design-time фабрика читает user-secrets как override.
+Локальная dev-строка берётся из appsettings.Development.json.
+Prod-строка — из user-secrets или environment.
+
+Для design-time фабрики (миграция в инфраструктурном слое) строка берётся из user-secrets или environment. Приоритет: environment > user-secrets.
+
+Задать секрет для design-time фабрики:
 
 ```powershell
-# параметры локальной БД — в compose.yaml
-dotnet user-secrets set "ConnectionStrings:DefaultConnection" "<строка из compose>" --project src/PkrAssistant.Infrastructure
+dotnet user-secrets set "ConnectionStrings:DefaultConnection" "Host=localhost;Port=5432;Database=pkrassistant;Username=akolodka;Password=mystrongpassword123!" --project src/PkrAssistant.Infrastructure
+```
+
+Альтернатива -- задать переменную окружения:
+
+```powershell
+$env:ConnectionStrings__DefaultConnection = "Host=localhost;Port=5432;Database=pkrassistant;Username=akolodka;Password=mystrongpassword123!"
 ```
 
 ### 3. Миграции (при первом запуске)
@@ -88,8 +98,6 @@ dotnet tool install --global dotnet-ef
 dotnet ef database update --project src/PkrAssistant.Infrastructure --startup-project src/PkrAssistant.Api
 ```
 
-Примечание: design-time фабрика читает user-secrets.
-
 ### 4. Запуск
 
 ```powershell
@@ -102,6 +110,5 @@ dotnet run --project src/PkrAssistant.Api --launch-profile Staging
 
 ### 5. Быстрая проверка
 
-Development: GET /api/debug/excel-file → скачивается xlsx (стенд).
-
-Staging: тот же маршрут → 404 (гейт).
+В окружении Development GET /api/debug/excel-file => скачивается файл-заглушка (fixture).
+В окружении Staging тот же маршрут недоступен.
