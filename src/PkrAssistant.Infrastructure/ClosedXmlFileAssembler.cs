@@ -8,16 +8,16 @@ using System.Threading.Tasks;
 namespace PkrAssistant.Infrastructure;
 
 /// <summary>
-/// «Боевой» сервис сборки частей шаблона. 
+/// «Боевой» сервис сборки частей шаблона.
 /// </summary>
-public class ClosedXmlFileAssembler : IFileAssembler
+internal class ClosedXmlFileAssembler : IFileAssembler
 {
     /// <summary>
     /// Склеивает части шаблона в один файл в памяти.
     /// </summary>
     /// <param name="templatePartContents">Список байтовых массивов частей шаблона в порядке склеивания.</param>
     /// <returns>Объединённый массив байтов шаблона.</returns>
-    public async Task<byte[]> AssembleAsync(IEnumerable<byte[]> templatePartContents) 
+    public async Task<byte[]> AssembleAsync(IEnumerable<byte[]> templatePartContents)
     {
         using var stream = new MemoryStream();
         using var destination = new XLWorkbook();
@@ -45,7 +45,7 @@ public class ClosedXmlFileAssembler : IFileAssembler
     /// <param name="fileContent">Содержимое, подлежащее вставке.</param>
     /// <param name="expectedColumnsCount">Референсное значение количества столбцов в шаблоне, устанавливается первой непустой частью.</param>
     private static void ProcessAssemble(
-        IXLWorksheet worksheet, 
+        IXLWorksheet worksheet,
         byte[] fileContent,
         ref int? expectedColumnsCount)
     {
