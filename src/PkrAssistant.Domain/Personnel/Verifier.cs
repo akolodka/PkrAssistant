@@ -7,32 +7,35 @@ namespace PkrAssistant.Domain.Personnel;
 /// </summary>
 public class Verifier
 {
-    public Guid Id { get; }
+    public Guid Id { get; private set; }
 
     /// <summary>
     /// Фамилия.
     /// </summary>
-    public string LastName { get; }
+    public string LastName { get; private set; } = null!;
 
     /// <summary>
     /// Имя.
     /// </summary>
-    public string FirstName { get; }
+    public string FirstName { get; private set; } = null!;
 
     /// <summary>
     /// Отчество (при наличии).
     /// </summary>
-    public string? Patronymic {  get; }
+    public string? Patronymic { get; private set; }
 
     /// <summary>
     /// Должность.
     /// </summary>
-    public string Position { get; }
+    public string Position { get; private set; } = null!;
+
+    // Для EF-материализации
+    private Verifier() { }
 
     public Verifier(
-        string lastName, 
-        string firstName, 
-        string position, 
+        string lastName,
+        string firstName,
+        string position,
         string? patronymic = null)
     {
         if (string.IsNullOrWhiteSpace(lastName))
@@ -47,7 +50,7 @@ public class Verifier
 
         if (string.IsNullOrWhiteSpace(position))
         {
-            throw new ArgumentException("Должность не может быть пустой", nameof(position));   
+            throw new ArgumentException("Должность не может быть пустой", nameof(position));
         }
 
         Id = Guid.NewGuid();
@@ -56,9 +59,9 @@ public class Verifier
         FirstName = firstName.Trim();
 
         Patronymic = string.IsNullOrWhiteSpace(patronymic)
-            ? null 
+            ? null
             : patronymic.Trim();
-        
+
         Position = position.Trim();
     }
 
@@ -81,10 +84,10 @@ public class Verifier
 
     // Для маппинга модели при восстановлении из БД
     public static Verifier FromPersistence(
-        Guid id, 
-        string lastName, 
-        string firstName, 
-        string position, 
+        Guid id,
+        string lastName,
+        string firstName,
+        string position,
         string? patronymic)
     {
         return new Verifier(id, lastName, firstName, position, patronymic);
@@ -97,11 +100,11 @@ public class Verifier
     {
         // Защита от будущих изменений валидации или тестовых сценариев
         var firstNameInitial = string.IsNullOrWhiteSpace(FirstName)
-            ? string.Empty 
+            ? string.Empty
             : $"{FirstName[0]}.";
 
         var patronymicInitial = string.IsNullOrWhiteSpace(Patronymic)
-            ? string.Empty 
+            ? string.Empty
             : $"{Patronymic[0]}.";
 
         return $"{LastName} {firstNameInitial}{patronymicInitial}";
