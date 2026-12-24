@@ -4,7 +4,6 @@ using PkrAssistant.Domain.Personnel;
 using PkrAssistant.Infrastructure.Data;
 using System;
 using System.Collections.Generic;
-using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
 
@@ -30,30 +29,21 @@ internal class VerifierRepository : IVerifierRepository
 
     public async Task<IReadOnlyList<Verifier>> GetAllAsync(CancellationToken cancellationToken = default)
     {
-        var entities = await _context.Set<Verifier>()
+        var verifiers = await _context.Set<Verifier>()
             .AsNoTracking()
             .ToListAsync(cancellationToken);
 
-        var domains = entities
-            .ToList()
-            .AsReadOnly();
-
-        return domains;
+        return verifiers;
     }
 
     public async Task<Verifier?> GetByIdAsync(Guid id, CancellationToken cancellationToken = default)
     {
-        var entity = await _context.Set<Verifier>()
+        var verifier = await _context.Set<Verifier>()
             .AsNoTracking()
             .FirstOrDefaultAsync(
-                entity => entity.Id == id,
+                verifier => verifier.Id == id,
                 cancellationToken);
 
-        if (entity is null)
-        {
-            return null;
-        }
-
-        return entity;
+        return verifier;
     }
 }
