@@ -65,34 +65,6 @@ public class Verifier
         Position = position.Trim();
     }
 
-    // Для маппинга модели при восстановлении из БД
-    private Verifier(
-        Guid id,
-        string lastName,
-        string firstName,
-        string position,
-        string? patronymic)
-    {
-        Id = id;
-
-        LastName = lastName;
-        FirstName = firstName;
-
-        Position = position;
-        Patronymic = patronymic;
-    }
-
-    // Для маппинга модели при восстановлении из БД
-    public static Verifier FromPersistence(
-        Guid id,
-        string lastName,
-        string firstName,
-        string position,
-        string? patronymic)
-    {
-        return new Verifier(id, lastName, firstName, position, patronymic);
-    }
-
     /// <summary>
     /// Возвращает Фамилию И.О. поверителя.
     /// </summary>

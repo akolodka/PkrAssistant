@@ -52,8 +52,8 @@ public class VerifierTests
         var position = "Инженер";
 
         // Act + Assert
-        Assert.Throws<ArgumentException>(
-            () => new Verifier(lastName, firstName, position, patronymic));
+        Assert.Throws<ArgumentException>(() =>
+            new Verifier(lastName, firstName, position, patronymic));
     }
 
     [Theory]
@@ -67,8 +67,8 @@ public class VerifierTests
         var position = "Инженер";
 
         // Act + Assert
-        Assert.Throws<ArgumentException>(
-            () => new Verifier(lastName, firstName, position, patronymic));
+        Assert.Throws<ArgumentException>(() =>
+            new Verifier(lastName, firstName, position, patronymic));
     }
 
     [Theory]
@@ -82,8 +82,8 @@ public class VerifierTests
         var patronymic = "Иванович";
 
         // Act + Assert
-        Assert.Throws<ArgumentException>(
-            () => new Verifier(lastName, firstName, position, patronymic));
+        Assert.Throws<ArgumentException>(() =>
+            new Verifier(lastName, firstName, position, patronymic));
     }
 
     [Fact]
@@ -125,30 +125,6 @@ public class VerifierTests
         // Assert
         Assert.NotNull(verifier);
         Assert.Null(verifier.Patronymic);
-    }
-
-    [Theory]
-    [MemberData(nameof(VerifierTestData))]
-    public void FromPersistence_RestoresVerifierWithSameId(
-        string lastName,
-        string firstName,
-        string position,
-        string patronymic)
-    {
-        // Arrange
-        var id = Guid.NewGuid();
-
-        // Act
-        var varifier = Verifier.FromPersistence(id, lastName, firstName, position, patronymic);
-
-        // Assert
-        Assert.Equal(id, varifier.Id);
-        Assert.Equal(lastName, varifier.LastName);
-
-        Assert.Equal(firstName, varifier.FirstName);
-        Assert.Equal(position, varifier.Position);
-
-        Assert.Equal(patronymic, varifier.Patronymic);
     }
 
     [Fact]
