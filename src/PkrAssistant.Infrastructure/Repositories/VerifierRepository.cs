@@ -2,8 +2,6 @@ using Microsoft.EntityFrameworkCore;
 using PkrAssistant.Application.Repositories;
 using PkrAssistant.Domain.Personnel;
 using PkrAssistant.Infrastructure.Data;
-using PkrAssistant.Infrastructure.Data.Entities;
-using PkrAssistant.Infrastructure.Data.Mappers;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -21,41 +19,41 @@ internal class VerifierRepository : IVerifierRepository
         _context = context;
     }
 
-    public async Task AddAsync(Verifier verifier, CancellationToken ct = default)
+    public async Task AddAsync(Verifier verifier, CancellationToken cancellationToken = default)
     {
-        var entity = verifier.ToEntity();
+        // Cинхронно, потому что Id генерится в домене
+        _context.Set<Verifier>()
+            .Add(verifier);
 
-        // Cинхронно, потому что Id генерится в домене.
-        _context.Set<VerifierEntity>().Add(entity);
-
-        await _context.SaveChangesAsync(ct);
+        await _context.SaveChangesAsync(cancellationToken);
     }
 
-    public async Task<IReadOnlyList<Verifier>> GetAllAsync(CancellationToken ct = default)
+    public async Task<IReadOnlyList<Verifier>> GetAllAsync(CancellationToken cancellationToken = default)
     {
-        var entities = await _context.Set<VerifierEntity>()
-            .ToListAsync(ct);
+        var entities = await _context.Set<Verifier>()
+            .AsNoTracking()
+            .ToListAsync(cancellationToken);
 
         var domains = entities
-            .Select(e => e.ToDomain())
             .ToList()
             .AsReadOnly();
 
         return domains;
     }
 
-    public async Task<Verifier?> GetByIdAsync(Guid id, CancellationToken ct = default)
+    public async Task<Verifier?> GetByIdAsync(Guid id, CancellationToken cancellationToken = default)
     {
-        var entity = await _context.Set<VerifierEntity>()
-            .FirstOrDefaultAsync(e => e.Id == id, ct);
+        var entity = await _context.Set<Verifier>()
+            .AsNoTracking()
+            .FirstOrDefaultAsync(
+                entity => entity.Id == id,
+                cancellationToken);
 
         if (entity is null)
         {
             return null;
         }
 
-        var domain = entity.ToDomain();
-
-        return domain;
+        return entity;
     }
 }

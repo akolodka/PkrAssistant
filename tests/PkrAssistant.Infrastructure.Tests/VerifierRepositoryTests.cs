@@ -4,7 +4,6 @@ using Microsoft.Data.Sqlite;
 using Microsoft.EntityFrameworkCore;
 using PkrAssistant.Domain.Personnel;
 using PkrAssistant.Infrastructure.Data;
-using PkrAssistant.Infrastructure.Data.Entities;
 using PkrAssistant.Infrastructure.Repositories;
 
 namespace PkrAssistant.Infrastructure.Tests;
@@ -38,14 +37,13 @@ public class VerifierRepositoryTests : IAsyncLifetime
     public async Task GetAllAsync_ReturnsVerifiers()
     {
         // Arrange
-        var verifier = new VerifierEntity
-        {
-            Id = Guid.NewGuid(),
-            LastName = "Иванов",
-            FirstName = "Иван",
-            Patronymic = "Иванович",
-            Position = "Инженер"
-        };
+        var verifier = new Verifier
+        (
+            lastName: "Иванов",
+            firstName: "Иван",
+            patronymic: "Иванович",
+            position: "Инженер"
+        );
 
         await _context.AddAsync(verifier);
         await _context.SaveChangesAsync();
@@ -73,14 +71,13 @@ public class VerifierRepositoryTests : IAsyncLifetime
     public async Task GetByIdAsync_WithExistingId_ReturnsVerifier()
     {
         // Arrange
-        var verifier = new VerifierEntity
-        {
-            Id = Guid.NewGuid(),
-            LastName = "Иванов",
-            FirstName = "Иван",
-            Patronymic = "Иванович",
-            Position = "Инженер"
-        };
+        var verifier = new Verifier
+        (
+            lastName: "Иванов",
+            firstName: "Иван",
+            patronymic: "Иванович",
+            position: "Инженер"
+        );
 
         await _context.AddAsync(verifier);
         await _context.SaveChangesAsync();
@@ -132,7 +129,7 @@ public class VerifierRepositoryTests : IAsyncLifetime
         await repo.AddAsync(verifier);
 
         // Assert
-        var result = await _context.Set<VerifierEntity>()
+        var result = await _context.Set<Verifier>()
             .AsNoTracking() // чтобы точно вернуть из БД, а не кеша
             .FirstOrDefaultAsync(entity => entity.Id == verifier.Id);
 

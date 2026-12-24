@@ -1,33 +1,33 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
-using PkrAssistant.Infrastructure.Data.Entities;
+using PkrAssistant.Domain.Personnel;
 
 namespace PkrAssistant.Infrastructure.Data.Configurations;
 
 /// <summary>
-/// Конфигурация EF Core сущности VerifierEntity
+/// Конфигурация EF Core сущности Verifier
 /// </summary>
-internal class VerifierConfiguration : IEntityTypeConfiguration<VerifierEntity>
+internal class VerifierConfiguration : IEntityTypeConfiguration<Verifier>
 {
-    public void Configure(EntityTypeBuilder<VerifierEntity> builder) 
+    public void Configure(EntityTypeBuilder<Verifier> builder)
     {
         builder.ToTable("verifiers");
 
-        builder.HasKey(e => e.Id);
+        builder.HasKey(entity => entity.Id);
 
-        builder.Property(e => e.LastName)
+        builder.Property(entity => entity.LastName)
             .IsRequired()
             .HasMaxLength(200);
 
-        builder.Property(e => e.FirstName)
+        builder.Property(entity => entity.FirstName)
             .IsRequired()
             .HasMaxLength(200);
 
         // Отчество не обязательно
-        builder.Property(e => e.Patronymic)
+        builder.Property(entity => entity.Patronymic)
             .HasMaxLength(200);
-        
-        builder.Property(e => e.Position)
+
+        builder.Property(entity => entity.Position)
             .IsRequired()
             .HasMaxLength(200);
     }

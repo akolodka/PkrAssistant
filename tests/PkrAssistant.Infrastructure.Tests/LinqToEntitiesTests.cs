@@ -1,12 +1,11 @@
-using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 using Microsoft.Data.Sqlite;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
+using PkrAssistant.Domain.Personnel;
 using PkrAssistant.Infrastructure.Data;
-using PkrAssistant.Infrastructure.Data.Entities;
 
 namespace PkrAssistant.Infrastructure.Tests;
 
@@ -46,14 +45,13 @@ public class LinqToEntitiesTests : IAsyncLifetime
     public async Task IQueryable_WithoutMaterialization_HasEmptyLog()
     {
         // Arrange
-        var verifier = new VerifierEntity
-        {
-            Id = Guid.NewGuid(),
-            LastName = "Иванов",
-            FirstName = "Иван",
-            Patronymic = "Иванович",
-            Position = "Инженер"
-        };
+        var verifier = new Verifier
+        (
+            lastName: "Иванов",
+            firstName: "Иван",
+            patronymic: "Иванович",
+            position: "Инженер"
+        );
 
         await _context.AddAsync(verifier);
         await _context.SaveChangesAsync();
@@ -62,7 +60,8 @@ public class LinqToEntitiesTests : IAsyncLifetime
         _sqlLog.Clear();
 
         // Act
-        var result = _context.Set<VerifierEntity>()
+        var result = _context.Set<Verifier>()
+            .AsNoTracking()
             .Where(entity => entity.Id == verifier.Id);
 
         // Assert
@@ -73,14 +72,13 @@ public class LinqToEntitiesTests : IAsyncLifetime
     public async Task IQueryable_WithToListMaterialization_HasDataLog()
     {
         // Arrange
-        var verifier = new VerifierEntity
-        {
-            Id = Guid.NewGuid(),
-            LastName = "Иванов",
-            FirstName = "Иван",
-            Patronymic = "Иванович",
-            Position = "Инженер"
-        };
+        var verifier = new Verifier
+        (
+            lastName: "Иванов",
+            firstName: "Иван",
+            patronymic: "Иванович",
+            position: "Инженер"
+        );
 
         await _context.AddAsync(verifier);
         await _context.SaveChangesAsync();
@@ -89,7 +87,8 @@ public class LinqToEntitiesTests : IAsyncLifetime
         _sqlLog.Clear();
 
         // Act
-        var result = _context.Set<VerifierEntity>()
+        var result = _context.Set<Verifier>()
+            .AsNoTracking()
             .Where(entity => entity.Id == verifier.Id)
             .ToList();
 
