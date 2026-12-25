@@ -7,31 +7,6 @@ namespace PkrAssistant.Domain.Personnel;
 /// </summary>
 public class Verifier
 {
-    public Guid Id { get; private set; }
-
-    /// <summary>
-    /// Фамилия.
-    /// </summary>
-    public string LastName { get; private set; } = null!;
-
-    /// <summary>
-    /// Имя.
-    /// </summary>
-    public string FirstName { get; private set; } = null!;
-
-    /// <summary>
-    /// Отчество (при наличии).
-    /// </summary>
-    public string? Patronymic { get; private set; }
-
-    /// <summary>
-    /// Должность.
-    /// </summary>
-    public string Position { get; private set; } = null!;
-
-    // Для EF-материализации
-    private Verifier() { }
-
     public Verifier(
         string lastName,
         string firstName,
@@ -64,6 +39,33 @@ public class Verifier
 
         Position = position.Trim();
     }
+
+    // Для EF-материализации
+    private Verifier()
+    {
+    }
+
+    public Guid Id { get; private set; }
+
+    /// <summary>
+    /// Фамилия.
+    /// </summary>
+    public string LastName { get; private set; } = null!;
+
+    /// <summary>
+    /// Имя.
+    /// </summary>
+    public string FirstName { get; private set; } = null!;
+
+    /// <summary>
+    /// Отчество (при наличии).
+    /// </summary>
+    public string? Patronymic { get; private set; }
+
+    /// <summary>
+    /// Должность.
+    /// </summary>
+    public string Position { get; private set; } = null!;
 
     /// <summary>
     /// Возвращает Фамилию И.О. поверителя.
