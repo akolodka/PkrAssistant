@@ -5,6 +5,35 @@ root = true
 # Стиль namespace: file-scoped (с точкой с запятой)
 csharp_style_namespace_declarations = file_scoped:warning
 
+# Уведомлять, если namespace не соответствует размещению файла в каталоге
+dotnet_style_namespace_match_folder = true
+dotnet_diagnostic.IDE0130.severity = warning
+
+# StyleCop: порядок членов — да; место/порядок using'ов — нет
+dotnet_analyzer_diagnostic.category-StyleCop.CSharp.OrderingRules.severity = none
+dotnet_analyzer_diagnostic.category-StyleCop.CSharp.DocumentationRules.severity = none
+dotnet_analyzer_diagnostic.category-StyleCop.CSharp.NamingRules.severity = none
+dotnet_analyzer_diagnostic.category-StyleCop.CSharp.ReadabilityRules.severity = none
+dotnet_analyzer_diagnostic.category-StyleCop.CSharp.LayoutRules.severity = none
+dotnet_analyzer_diagnostic.category-StyleCop.CSharp.MaintainabilityRules.severity = none
+dotnet_analyzer_diagnostic.category-StyleCop.CSharp.SpacingRules.severity = none
+dotnet_analyzer_diagnostic.category-StyleCop.CSharp.SpecialRules.severity = none
+
+# поля → ctor → свойства → методы
+dotnet_diagnostic.SA1201.severity = warning
+
+# static члены выше instance
+dotnet_diagnostic.SA1204.severity = warning
+
+# предупреждение о невозможности диагностики XML-документации
+dotnet_diagnostic.SA0001.severity = none
+
+# после открывающей скобки нет пустой строки
+dotnet_diagnostic.SA1505.severity = warning
+
+# перед закрывающей скобкой нет пустой строки
+dotnet_diagnostic.SA1508.severity = warning
+
 # Предпочитать явные модификаторы доступа
 csharp_preferred_modifier_order = public,private,protected,internal,static,extern,new,virtual,abstract,sealed,override,readonly,unsafe,volatile,async:warning
 
