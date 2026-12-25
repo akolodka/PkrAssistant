@@ -7,6 +7,33 @@ namespace PkrAssistant.Domain.Protocols;
 /// </summary>
 public class ProtocolForm
 {
+    public ProtocolForm(string name, Guid templateFileId)
+    {
+        if (string.IsNullOrWhiteSpace(name))
+        {
+            throw new ArgumentException("Наименование формы протокола поверки не может быть пустым", nameof(name));
+        }
+
+        if (templateFileId == Guid.Empty)
+        {
+            throw new ArgumentException("Идентификатор файла протокола поверки должен быть указан", nameof(templateFileId));
+        }
+
+        Id = Guid.NewGuid();
+        Name = name;
+
+        TemplateFileId = templateFileId;
+        IsActive = true;
+
+        CreatedAt = DateTime.UtcNow;
+        UpdatedAt = DateTime.UtcNow;
+    }
+
+    // Для EF-материализации
+    private ProtocolForm()
+    {
+    }
+
     public Guid Id { get; private set; }
 
     /// <summary>
@@ -33,35 +60,6 @@ public class ProtocolForm
     /// Дата изменения формы протокола поверки.
     /// </summary>
     public DateTime UpdatedAt { get; private set; }
-
-    public ProtocolForm(
-        string name,
-        Guid templateFileId)
-    {
-        if (string.IsNullOrWhiteSpace(name))
-        {
-            throw new ArgumentException("Наименование формы протокола поверки не может быть пустым", nameof(name));
-        }
-
-        if (templateFileId == Guid.Empty)
-        {
-            throw new ArgumentException("Идентификатор файла протокола поверки должен быть указан", nameof(templateFileId));
-        }
-
-        Id = Guid.NewGuid();
-        Name = name;
-
-        TemplateFileId = templateFileId;
-        IsActive = true;
-
-        CreatedAt = DateTime.UtcNow;
-        UpdatedAt = DateTime.UtcNow;
-    }
-
-    // Для EF-материализации
-    private ProtocolForm()
-    {
-    }
 
     /// <summary>
     /// Переводит форму протокола поверки в архивное состояние.
