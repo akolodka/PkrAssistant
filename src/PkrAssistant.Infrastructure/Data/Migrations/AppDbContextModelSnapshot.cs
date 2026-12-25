@@ -87,6 +87,98 @@ namespace PkrAssistant.Infrastructure.Data.Migrations
 
                     b.ToTable("protocol_forms", (string)null);
                 });
+
+            modelBuilder.Entity("PkrAssistant.Domain.Templates.Specifications.TemplateStandardSpecification", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid>("NeckTemplatePartId")
+                        .HasColumnType("uuid");
+
+                    b.Property<int>("OrderIndex")
+                        .HasColumnType("integer");
+
+                    b.Property<Guid?>("PreferredStandardId")
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid>("UnitRankCombinationId")
+                        .HasColumnType("uuid");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("template_standard_specifications", (string)null);
+                });
+
+            modelBuilder.Entity("PkrAssistant.Domain.Templates.TemplatePart", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid>("DepartmentId")
+                        .HasColumnType("uuid");
+
+                    b.Property<byte[]>("FileContent")
+                        .IsRequired()
+                        .HasColumnType("bytea");
+
+                    b.Property<string>("FileName")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)");
+
+                    b.Property<int>("Type")
+                        .HasColumnType("integer");
+
+                    b.HasKey("Id");
+
+                    b.ToTable((string)null);
+
+                    b.UseTpcMappingStrategy();
+                });
+
+            modelBuilder.Entity("PkrAssistant.Domain.Templates.Parts.FooterTemplatePart", b =>
+                {
+                    b.HasBaseType("PkrAssistant.Domain.Templates.TemplatePart");
+
+                    b.ToTable("footer_template_parts", (string)null);
+                });
+
+            modelBuilder.Entity("PkrAssistant.Domain.Templates.Parts.HeaderTemplatePart", b =>
+                {
+                    b.HasBaseType("PkrAssistant.Domain.Templates.TemplatePart");
+
+                    b.ToTable("header_template_parts", (string)null);
+                });
+
+            modelBuilder.Entity("PkrAssistant.Domain.Templates.Parts.MetrologicalInspectionPart", b =>
+                {
+                    b.HasBaseType("PkrAssistant.Domain.Templates.TemplatePart");
+
+                    b.ToTable("metrological_inspection_parts", (string)null);
+                });
+
+            modelBuilder.Entity("PkrAssistant.Domain.Templates.Parts.NeckTemplatePart", b =>
+                {
+                    b.HasBaseType("PkrAssistant.Domain.Templates.TemplatePart");
+
+                    b.Property<Guid>("HeaderTemplatePartId")
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid>("MeasuringInstrumentId")
+                        .HasColumnType("uuid");
+
+                    b.ToTable("neck_template_parts", (string)null);
+                });
+
+            modelBuilder.Entity("PkrAssistant.Domain.Templates.Parts.PreliminaryInspectionPart", b =>
+                {
+                    b.HasBaseType("PkrAssistant.Domain.Templates.TemplatePart");
+
+                    b.ToTable("preliminary_inspection_parts", (string)null);
+                });
 #pragma warning restore 612, 618
         }
     }
