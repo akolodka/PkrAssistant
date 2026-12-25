@@ -7,36 +7,7 @@ namespace PkrAssistant.Domain.Verification;
 /// </summary>
 public class VerificationResult
 {
-    public Guid Id { get; private set; }
-
-    /// <summary>
-    /// Краткое наименование результата поверки.
-    /// </summary>
-    public string Name { get; private set; }
-
-    /// <summary>
-    /// Полное описание результата поверки - будет передано в документ.
-    /// </summary>
-    public string Description { get; private set; }
-
-    /// <summary>
-    /// Флаг пригодности к применению.
-    /// </summary>
-    public bool IsPass { get; private set; }
-
-    /// <summary>
-    /// Порядок отображения результата в списке (чем меньше число, тем выше позиция).
-    /// </summary>
-    public int SortOrder { get; private set; }
-
-    // Для EF
-    private VerificationResult() { }
-
-    public VerificationResult(
-        string name,
-        string description,
-        bool isPass,
-        int sortOrder)
+    public VerificationResult(string name, string description, bool isPass, int sortOrder)
     {
         if (string.IsNullOrWhiteSpace(name))
         {
@@ -61,4 +32,31 @@ public class VerificationResult
         IsPass = isPass;
         SortOrder = sortOrder;
     }
+
+    // Для EF-материализации
+    private VerificationResult()
+    {
+    }
+
+    public Guid Id { get; private set; }
+
+    /// <summary>
+    /// Краткое наименование результата поверки.
+    /// </summary>
+    public string Name { get; private set; } = null!;
+
+    /// <summary>
+    /// Полное описание результата поверки - будет передано в документ.
+    /// </summary>
+    public string Description { get; private set; } = null!;
+
+    /// <summary>
+    /// Флаг пригодности к применению.
+    /// </summary>
+    public bool IsPass { get; private set; }
+
+    /// <summary>
+    /// Порядок отображения результата в списке (чем меньше число, тем выше позиция).
+    /// </summary>
+    public int SortOrder { get; private set; }
 }
