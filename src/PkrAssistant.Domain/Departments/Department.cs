@@ -7,21 +7,6 @@ namespace PkrAssistant.Domain.Departments;
 /// </summary>
 public class Department
 {
-    public Guid Id { get; private set; }
-
-    /// <summary>
-    /// Наименование подразделения (не более 50 символов).
-    /// </summary>
-    public string Name { get; private set; }
-
-    /// <summary>
-    /// Комментарий к записи (не более 100 символов).
-    /// </summary>
-    public string Comment { get; private set; }
-
-    // Для EF
-    private Department() { }
-
     public Department(string name, string comment)
     {
         if (string.IsNullOrWhiteSpace(name))
@@ -39,6 +24,23 @@ public class Department
         Name = name.Trim();
         Comment = comment.Trim();
     }
+
+    // Для EF-материализации
+    private Department()
+    {
+    }
+
+    public Guid Id { get; private set; }
+
+    /// <summary>
+    /// Наименование подразделения (не более 50 символов).
+    /// </summary>
+    public string Name { get; private set; } = null!;
+
+    /// <summary>
+    /// Комментарий к записи (не более 100 символов).
+    /// </summary>
+    public string Comment { get; private set; } = null!;
 
     public override string ToString()
     {
