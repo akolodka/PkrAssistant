@@ -1,4 +1,4 @@
-﻿namespace PkrAssistant.Application.Verification;
+﻿namespace PkrAssistant.Domain.Verification;
 
 /// <summary>
 /// Статус протокола поверки.

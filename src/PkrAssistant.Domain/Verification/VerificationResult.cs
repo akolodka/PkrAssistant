@@ -1,6 +1,6 @@
 using System;
 
-namespace PkrAssistant.Application.Verification;
+namespace PkrAssistant.Domain.Verification;
 
 /// <summary>
 /// Результат поверки.
@@ -30,12 +30,12 @@ public class VerificationResult
     public int SortOrder { get; private set; }
 
     // Для EF
-    private VerificationResult() {}
+    private VerificationResult() { }
 
     public VerificationResult(
-        string name, 
-        string description, 
-        bool isPass, 
+        string name,
+        string description,
+        bool isPass,
         int sortOrder)
     {
         if (string.IsNullOrWhiteSpace(name))
