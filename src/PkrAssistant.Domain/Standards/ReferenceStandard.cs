@@ -8,56 +8,11 @@ namespace PkrAssistant.Domain.Standards;
 /// </summary>
 public class ReferenceStandard
 {
-    public Guid Id { get; private set; }
-
-    /// <summary>
-    /// Уникальный регистрационный номер, присвоенный при первичной аттестации эталона.
-    /// </summary>
-    public string RegistrationNumber { get; private set; }
-
-    /// <summary>
-    /// Полное наименование эталона.
-    /// </summary>
-    public string Name { get; private set; }
-
-    /// <summary>
-    /// Ключевые слова, по которым можно идентифицировать эталон.
-    /// </summary>
-    public string Keywords { get; private set; }
-
-    /// <summary>
-    /// Номер свидетельства об аттестации эталона.
-    /// </summary>
-    public string AttestationCertificateNumber { get; private set; }
-
-    /// <summary>
-    /// Срок действия свидетельства об аттестации эталона.
-    /// </summary>
-    public DateOnly AttestationExpiryDate { get; private set; }
-
-    /// <summary>
-    /// Находится ли эталон в эксплуатации.
-    /// </summary>
-    public bool IsActive { get; private set; }
-
-    /// <summary>
-    /// Идентификаторы единиц измерений, которые хранит и передаёт эталон.
-    /// </summary>
-    public ICollection<Guid> UnitOfMeasurementIds { get; private set; }
-
-    /// <summary>
-    /// Ранг эталона.
-    /// </summary>
-    public Guid StandardRankId { get; private set; }
-
-    // Для EF
-    private ReferenceStandard() {}
-
     public ReferenceStandard(
-        string registrationNumber, 
-        string name, 
-        string keywords, 
-        string attestationCertificateNumber, 
+        string registrationNumber,
+        string name,
+        string keywords,
+        string attestationCertificateNumber,
         DateOnly attestationExpiryDate,
         Guid standardRankId,
         bool isActive)
@@ -106,6 +61,53 @@ public class ReferenceStandard
         UnitOfMeasurementIds = new List<Guid>();
         StandardRankId = standardRankId;
     }
+
+    // Для EF-материализации
+    private ReferenceStandard()
+    {
+    }
+
+    public Guid Id { get; private set; }
+
+    /// <summary>
+    /// Уникальный регистрационный номер, присвоенный при первичной аттестации эталона.
+    /// </summary>
+    public string RegistrationNumber { get; private set; } = null!;
+
+    /// <summary>
+    /// Полное наименование эталона.
+    /// </summary>
+    public string Name { get; private set; } = null!;
+
+    /// <summary>
+    /// Ключевые слова, по которым можно идентифицировать эталон.
+    /// </summary>
+    public string Keywords { get; private set; } = null!;
+
+    /// <summary>
+    /// Номер свидетельства об аттестации эталона.
+    /// </summary>
+    public string AttestationCertificateNumber { get; private set; } = null!;
+
+    /// <summary>
+    /// Срок действия свидетельства об аттестации эталона.
+    /// </summary>
+    public DateOnly AttestationExpiryDate { get; private set; }
+
+    /// <summary>
+    /// Находится ли эталон в эксплуатации.
+    /// </summary>
+    public bool IsActive { get; private set; }
+
+    /// <summary>
+    /// Идентификаторы единиц измерений, которые хранит и передаёт эталон.
+    /// </summary>
+    public ICollection<Guid> UnitOfMeasurementIds { get; private set; } = null!;
+
+    /// <summary>
+    /// Ранг эталона.
+    /// </summary>
+    public Guid StandardRankId { get; private set; }
 
     /// <summary>
     /// Возвращает true, если аттестация эталона действует на дату.

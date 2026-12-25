@@ -7,16 +7,6 @@ namespace PkrAssistant.Domain.Standards;
 /// </summary>
 public class StandardRank
 {
-    public Guid Id { get; private set; }
-
-    /// <summary>
-    /// Наименование разряда эталона.
-    /// </summary>
-    public string Name { get; private set; }
-
-    // Для EF
-    private StandardRank() { }
-
     public StandardRank(string name)
     {
         if (string.IsNullOrWhiteSpace(name))
@@ -27,6 +17,18 @@ public class StandardRank
         Id = Guid.NewGuid();
         Name = name.Trim();
     }
+
+    // Для EF-материалазиции
+    private StandardRank()
+    {
+    }
+
+    public Guid Id { get; private set; }
+
+    /// <summary>
+    /// Наименование разряда эталона.
+    /// </summary>
+    public string Name { get; private set; } = null!;
 
     public override string ToString()
     {

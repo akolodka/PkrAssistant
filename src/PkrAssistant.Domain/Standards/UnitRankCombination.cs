@@ -7,24 +7,7 @@ namespace PkrAssistant.Domain.Standards;
 /// </summary>
 public class UnitRankCombination
 {
-    public Guid Id { get; private set; }
-
-    /// <summary>
-    /// Идентификатор единицы измерений.
-    /// </summary>
-    public Guid UnitOfMeasurementId { get; private set; }
-
-    /// <summary>
-    /// Идентификатор ранга эталона.
-    /// </summary>
-    public Guid StandardRankId { get; private set; }
-
-    // Для EF
-    private UnitRankCombination() { }
-
-    public UnitRankCombination(
-        Guid unitOfMeasurementId,
-        Guid standardRankId)
+    public UnitRankCombination(Guid unitOfMeasurementId, Guid standardRankId)
     {
         if (unitOfMeasurementId == Guid.Empty)
         {
@@ -41,6 +24,23 @@ public class UnitRankCombination
         UnitOfMeasurementId = unitOfMeasurementId;
         StandardRankId = standardRankId;
     }
+
+    // Для EF-материализации
+    private UnitRankCombination()
+    {
+    }
+
+    public Guid Id { get; private set; }
+
+    /// <summary>
+    /// Идентификатор единицы измерений.
+    /// </summary>
+    public Guid UnitOfMeasurementId { get; private set; }
+
+    /// <summary>
+    /// Идентификатор ранга эталона.
+    /// </summary>
+    public Guid StandardRankId { get; private set; }
 
     public override string ToString()
     {

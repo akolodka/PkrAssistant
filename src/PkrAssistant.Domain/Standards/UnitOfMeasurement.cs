@@ -7,16 +7,6 @@ namespace PkrAssistant.Domain.Standards;
 /// </summary>
 public class UnitOfMeasurement
 {
-    public Guid Id { get; private set; }
-
-    /// <summary>
-    /// Наименование единицы измерений.
-    /// </summary>
-    public string Name { get; private set; }
-
-    // Для EF
-    private UnitOfMeasurement() { }
-
     public UnitOfMeasurement(string name)
     {
         if (string.IsNullOrWhiteSpace(name))
@@ -27,4 +17,16 @@ public class UnitOfMeasurement
         Id = Guid.NewGuid();
         Name = name.Trim();
     }
+
+    // Для EF-материализации
+    private UnitOfMeasurement()
+    {
+    }
+
+    public Guid Id { get; private set; }
+
+    /// <summary>
+    /// Наименование единицы измерений.
+    /// </summary>
+    public string Name { get; private set; } = null!;
 }
