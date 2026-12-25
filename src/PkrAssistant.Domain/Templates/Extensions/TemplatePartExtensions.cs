@@ -1,16 +1,15 @@
-using PkrAssistant.Application.Templates;
 using System;
 using System.Collections.Generic;
 using System.IO;
 
-namespace PkrAssistant.Application.Extensions;
+namespace PkrAssistant.Domain.Templates.Extensions;
 
 /// <summary>
 /// Методы расширений для составных частей шаблона поверки.
 /// </summary>
 public static class TemplatePartExtensions
 {
-    private static readonly HashSet<string> _allowedExtensions = new (
+    private static readonly HashSet<string> _allowedExtensions = new(
         new[] { ".xlsx", ".docx" },
         StringComparer.OrdinalIgnoreCase);
 

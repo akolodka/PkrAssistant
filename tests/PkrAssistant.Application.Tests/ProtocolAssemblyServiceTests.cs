@@ -1,5 +1,6 @@
 using PkrAssistant.Application.ProtocolAssembly;
-using PkrAssistant.Application.Templates;
+using PkrAssistant.Domain.Templates;
+using PkrAssistant.Domain.Templates.Parts;
 using PkrAssistant.Application.Tests.Fakes;
 using System;
 using System.Collections.Generic;

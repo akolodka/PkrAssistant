@@ -1,4 +1,4 @@
-using PkrAssistant.Application.Templates;
+using PkrAssistant.Domain.Templates;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -37,7 +37,7 @@ public class ProtocolAssemblyPartsValidator : IProtocolAssemblyValidator
         {
             return false;
         }
-        
+
         if (TryValidateMissingProtocolTypes(out failureAssemblyResult) is false)
         {
             return false;

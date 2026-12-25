@@ -1,5 +1,5 @@
 ﻿using PkrAssistant.Application.ProtocolAssembly;
-using PkrAssistant.Application.Templates;
+using PkrAssistant.Domain.Templates;
 using System;
 using System.Collections.Generic;
 using System.Linq;

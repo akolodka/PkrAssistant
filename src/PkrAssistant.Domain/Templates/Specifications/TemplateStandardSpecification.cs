@@ -1,6 +1,6 @@
 using System;
 
-namespace PkrAssistant.Application.TemplateConfigurations;
+namespace PkrAssistant.Domain.Templates.Specifications;
 
 /// <summary>
 /// Конфигурация, описывающая связь между эталонами и конкретным шаблоном.
@@ -28,15 +28,11 @@ public class TemplateStandardSpecification
     /// Порядковый номер в шаблоне (от 1 до 10).
     /// </summary>
     public int OrderIndex { get; private set; }
-    
-    // Для EF
-    private TemplateStandardSpecification() {}
 
-    public TemplateStandardSpecification(
-        Guid neckTemplatePartId, 
-        Guid unitRankCombinationId,
-        int orderIndex, 
-        Guid? preferredStandardId)
+    // Для EF-материализации
+    private TemplateStandardSpecification() { }
+
+    public TemplateStandardSpecification(Guid neckTemplatePartId, Guid unitRankCombinationId, int orderIndex, Guid? preferredStandardId)
     {
         if (neckTemplatePartId == Guid.Empty)
         {

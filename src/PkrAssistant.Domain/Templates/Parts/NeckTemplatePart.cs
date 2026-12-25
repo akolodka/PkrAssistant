@@ -1,6 +1,6 @@
 ﻿using System;
 
-namespace PkrAssistant.Application.Templates;
+namespace PkrAssistant.Domain.Templates.Parts;
 
 /// <summary>
 /// Часть шаблона, содержащая сведения о применяемых эталонах.
@@ -17,15 +17,10 @@ public class NeckTemplatePart : TemplatePart
     /// </summary>
     public Guid HeaderTemplatePartId { get; private set; }
 
-    // Для EF
-    private NeckTemplatePart() {}
+    // Для EF-материализации
+    private NeckTemplatePart() { }
 
-    public NeckTemplatePart(
-        Guid departmentId,
-        Guid measuringInstrumentId,
-        Guid headerTemplatePartId,
-        string fileName,
-        byte[] fileContent)
+    public NeckTemplatePart(string fileName, byte[] fileContent, Guid departmentId, Guid measuringInstrumentId, Guid headerTemplatePartId)
         : base(TemplatePartType.ReferenceStandards, fileName, fileContent, departmentId)
     {
         if (measuringInstrumentId == Guid.Empty)
@@ -44,7 +39,6 @@ public class NeckTemplatePart : TemplatePart
         HeaderTemplatePartId = headerTemplatePartId;
     }
 
-    // Для отладки
     public override string ToString()
     {
         return $"{FileName} Type = {TemplatePartType.ReferenceStandards} Instrument = {MeasuringInstrumentId}, Header = {HeaderTemplatePartId})";

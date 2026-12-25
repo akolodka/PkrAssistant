@@ -1,23 +1,19 @@
 ﻿using System;
 
-namespace PkrAssistant.Application.Templates;
+namespace PkrAssistant.Domain.Templates.Parts;
 
 /// <summary>
 /// Часть шаблона поверки, содержащая блок определения конкретной метрологической характеристики.
 /// </summary>
 public class MetrologicalInspectionPart : TemplatePart
 {
-    // Для EF
-    private MetrologicalInspectionPart() {}
+    // Для EF-материализации
+    private MetrologicalInspectionPart() { }
 
-    public MetrologicalInspectionPart(
-        Guid departmentId, 
-        string fileName, 
-        byte[] fileContent)
+    public MetrologicalInspectionPart(string fileName, byte[] fileContent, Guid departmentId)
         : base(TemplatePartType.MetrologicalInspection, fileName, fileContent, departmentId)
-    {}
+    { }
 
-    // Для отладки
     public override string ToString()
     {
         return $"{FileName} (Department = {DepartmentId}, Type = {TemplatePartType.MetrologicalInspection})";

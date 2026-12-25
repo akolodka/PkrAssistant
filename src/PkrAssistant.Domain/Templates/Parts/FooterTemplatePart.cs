@@ -1,23 +1,19 @@
 ﻿using System;
 
-namespace PkrAssistant.Application.Templates;
+namespace PkrAssistant.Domain.Templates.Parts;
 
 /// <summary>
 /// Часть шаблона поверки, содержащая заключение по результатам поверки и подпись.
 /// </summary>
 public class FooterTemplatePart : TemplatePart
 {
-    // Для EF
-    private FooterTemplatePart() {}
+    // Для EF-материализации
+    private FooterTemplatePart() { }
 
-    public FooterTemplatePart(
-        Guid departmentId,
-        string fileName,
-        byte[] fileContent)
+    public FooterTemplatePart(string fileName, byte[] fileContent, Guid departmentId)
         : base(TemplatePartType.Footer, fileName, fileContent, departmentId)
-    {}
+    { }
 
-    // Для отладки
     public override string ToString()
     {
         return $"{FileName} (Department = {DepartmentId}, Type = {TemplatePartType.Footer})";

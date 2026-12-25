@@ -1,4 +1,4 @@
-﻿namespace PkrAssistant.Application.Templates;
+﻿namespace PkrAssistant.Domain.Templates;
 
 /// <summary>
 /// Типы составных частей шаблона для поверки.

@@ -1,6 +1,6 @@
 using System;
 
-namespace PkrAssistant.Application.Templates;
+namespace PkrAssistant.Domain.Templates;
 
 /// <summary>
 /// Базовый класс для составных частей шаблона поверки.
@@ -12,12 +12,12 @@ public abstract class TemplatePart
     /// <summary>
     /// Имя файла шаблона для отображения в интерфейсе (без пути).
     /// </summary>
-    public string FileName { get; protected set; }
+    public string FileName { get; protected set; } = null!;
 
     /// <summary>
     /// Байтовый массив содержимого файла шаблона (для хранения в БД).
     /// </summary>
-    public byte[] FileContent { get; protected internal set; }
+    public byte[] FileContent { get; protected internal set; } = null!;
 
     /// <summary>
     /// Тип части шаблона (используется как дискриминатор в БД).
@@ -29,14 +29,10 @@ public abstract class TemplatePart
     /// </summary>
     public Guid DepartmentId { get; private set; }
 
-    // Для EF
-    protected TemplatePart() {}
+    // Для EF-материализации
+    protected TemplatePart() { }
 
-    protected TemplatePart(
-        TemplatePartType type, 
-        string fileName, 
-        byte[] fileContent, 
-        Guid departmentId)
+    protected TemplatePart(TemplatePartType type, string fileName, byte[] fileContent, Guid departmentId)
     {
         if (string.IsNullOrWhiteSpace(fileName))
         {
@@ -45,7 +41,7 @@ public abstract class TemplatePart
 
         if (fileContent is null)
         {
-           throw new ArgumentNullException(nameof(fileContent), "Файл должен быть загружен");
+            throw new ArgumentNullException(nameof(fileContent), "Файл должен быть загружен");
         }
 
         if (fileContent.Length == 0)
@@ -67,7 +63,6 @@ public abstract class TemplatePart
         DepartmentId = departmentId;
     }
 
-    // Для отладки
     public override string ToString()
     {
         return $"{Type}: {FileName}";

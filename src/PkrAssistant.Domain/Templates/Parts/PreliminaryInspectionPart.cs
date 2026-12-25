@@ -1,23 +1,19 @@
 ﻿using System;
 
-namespace PkrAssistant.Application.Templates;
+namespace PkrAssistant.Domain.Templates.Parts;
 
 /// <summary>
 /// Часть шаблона поверки, содержащая блок внешнего осмотра и опробования.
 /// </summary>
 public class PreliminaryInspectionPart : TemplatePart
 {
-    // Для EF
-    private PreliminaryInspectionPart() {}
+    // Для EF-материализации
+    private PreliminaryInspectionPart() { }
 
-    public PreliminaryInspectionPart(
-        Guid departmentId, 
-        string fileName,
-        byte[] fileContent)
+    public PreliminaryInspectionPart(string fileName, byte[] fileContent, Guid departmentId)
         : base(TemplatePartType.PreliminaryInspection, fileName, fileContent, departmentId)
-    {}
+    { }
 
-    // Для отладки
     public override string ToString()
     {
         return $"{FileName} (Department = {DepartmentId}, Type = {TemplatePartType.PreliminaryInspection})";

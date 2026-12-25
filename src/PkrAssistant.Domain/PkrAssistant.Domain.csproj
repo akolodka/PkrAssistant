@@ -8,6 +8,7 @@
 
   <ItemGroup>
     <InternalsVisibleTo Include="PkrAssistant.Domain.Tests" />
+    <InternalsVisibleTo Include="PkrAssistant.Application.Tests" />
   </ItemGroup>
 
 </Project>
