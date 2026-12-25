@@ -1,6 +1,6 @@
 using System;
 
-namespace PkrAssistant.Application.Organization;
+namespace PkrAssistant.Domain.Departments;
 
 /// <summary>
 /// Подразделение организации, выполняющее поверку.
@@ -20,7 +20,7 @@ public class Department
     public string Comment { get; private set; }
 
     // Для EF
-    private Department() {}
+    private Department() { }
 
     public Department(string name, string comment)
     {
