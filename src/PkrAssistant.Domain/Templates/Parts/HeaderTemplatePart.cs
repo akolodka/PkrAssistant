@@ -7,12 +7,15 @@ namespace PkrAssistant.Domain.Templates.Parts;
 /// </summary>
 public class HeaderTemplatePart : TemplatePart
 {
-    // Для EF-материализации
-    private HeaderTemplatePart() { }
-
     public HeaderTemplatePart(string fileName, byte[] fileContent, Guid departmentId)
         : base(TemplatePartType.Header, fileName, fileContent, departmentId)
-    { }
+    {
+    }
+
+    // Для EF-материализации
+    private HeaderTemplatePart()
+    {
+    }
 
     public override string ToString()
     {

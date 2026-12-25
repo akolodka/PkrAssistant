@@ -7,31 +7,6 @@ namespace PkrAssistant.Domain.Templates.Specifications;
 /// </summary>
 public class TemplateStandardSpecification
 {
-    public Guid Id { get; private set; }
-
-    /// <summary>
-    /// Идентификатор части шаблона протокола, где содержатся сведения об эталоне.
-    /// </summary>
-    public Guid NeckTemplatePartId { get; private set; }
-
-    /// <summary>
-    /// Идентификатор комбинации единицы и разряда эталона.
-    /// </summary>
-    public Guid UnitRankCombinationId { get; private set; }
-
-    /// <summary>
-    /// Предпочитаемый эталон единицы величины (может быть пустым).
-    /// </summary>
-    public Guid? PreferredStandardId { get; private set; }
-
-    /// <summary>
-    /// Порядковый номер в шаблоне (от 1 до 10).
-    /// </summary>
-    public int OrderIndex { get; private set; }
-
-    // Для EF-материализации
-    private TemplateStandardSpecification() { }
-
     public TemplateStandardSpecification(Guid neckTemplatePartId, Guid unitRankCombinationId, int orderIndex, Guid? preferredStandardId)
     {
         if (neckTemplatePartId == Guid.Empty)
@@ -62,6 +37,33 @@ public class TemplateStandardSpecification
 
         PreferredStandardId = preferredStandardId;
     }
+
+    // Для EF-материализации
+    private TemplateStandardSpecification()
+    {
+    }
+
+    public Guid Id { get; private set; }
+
+    /// <summary>
+    /// Идентификатор части шаблона протокола, где содержатся сведения об эталоне.
+    /// </summary>
+    public Guid NeckTemplatePartId { get; private set; }
+
+    /// <summary>
+    /// Идентификатор комбинации единицы и разряда эталона.
+    /// </summary>
+    public Guid UnitRankCombinationId { get; private set; }
+
+    /// <summary>
+    /// Предпочитаемый эталон единицы величины (может быть пустым).
+    /// </summary>
+    public Guid? PreferredStandardId { get; private set; }
+
+    /// <summary>
+    /// Порядковый номер в шаблоне (от 1 до 10).
+    /// </summary>
+    public int OrderIndex { get; private set; }
 
     public override string ToString()
     {

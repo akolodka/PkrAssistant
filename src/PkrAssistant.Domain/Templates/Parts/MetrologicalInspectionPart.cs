@@ -7,12 +7,15 @@ namespace PkrAssistant.Domain.Templates.Parts;
 /// </summary>
 public class MetrologicalInspectionPart : TemplatePart
 {
-    // Для EF-материализации
-    private MetrologicalInspectionPart() { }
-
     public MetrologicalInspectionPart(string fileName, byte[] fileContent, Guid departmentId)
         : base(TemplatePartType.MetrologicalInspection, fileName, fileContent, departmentId)
-    { }
+    {
+    }
+
+    // Для EF-материализации
+    private MetrologicalInspectionPart()
+    {
+    }
 
     public override string ToString()
     {

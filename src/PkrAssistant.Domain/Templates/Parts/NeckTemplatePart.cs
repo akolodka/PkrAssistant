@@ -7,19 +7,6 @@ namespace PkrAssistant.Domain.Templates.Parts;
 /// </summary>
 public class NeckTemplatePart : TemplatePart
 {
-    /// <summary>
-    /// Идентификатор средства измерений.
-    /// </summary>
-    public Guid MeasuringInstrumentId { get; private set; }
-
-    /// <summary>
-    /// Идентификатор "шапки" шаблона протокола.
-    /// </summary>
-    public Guid HeaderTemplatePartId { get; private set; }
-
-    // Для EF-материализации
-    private NeckTemplatePart() { }
-
     public NeckTemplatePart(string fileName, byte[] fileContent, Guid departmentId, Guid measuringInstrumentId, Guid headerTemplatePartId)
         : base(TemplatePartType.ReferenceStandards, fileName, fileContent, departmentId)
     {
@@ -38,6 +25,21 @@ public class NeckTemplatePart : TemplatePart
         MeasuringInstrumentId = measuringInstrumentId;
         HeaderTemplatePartId = headerTemplatePartId;
     }
+
+    // Для EF-материализации
+    private NeckTemplatePart()
+    {
+    }
+
+    /// <summary>
+    /// Идентификатор средства измерений.
+    /// </summary>
+    public Guid MeasuringInstrumentId { get; private set; }
+
+    /// <summary>
+    /// Идентификатор "шапки" шаблона протокола.
+    /// </summary>
+    public Guid HeaderTemplatePartId { get; private set; }
 
     public override string ToString()
     {

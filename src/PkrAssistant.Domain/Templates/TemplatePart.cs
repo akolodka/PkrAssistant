@@ -13,31 +13,6 @@ public abstract class TemplatePart
         new[] { ".xlsx", ".docx" },
         StringComparer.OrdinalIgnoreCase);
 
-    public Guid Id { get; protected set; }
-
-    /// <summary>
-    /// Имя файла шаблона для отображения в интерфейсе (без пути).
-    /// </summary>
-    public string FileName { get; protected set; } = null!;
-
-    /// <summary>
-    /// Байтовый массив содержимого файла шаблона (для хранения в БД).
-    /// </summary>
-    public byte[] FileContent { get; protected internal set; } = null!;
-
-    /// <summary>
-    /// Тип части шаблона (используется как дискриминатор в БД).
-    /// </summary>
-    public TemplatePartType Type { get; private set; }
-
-    /// <summary>
-    /// Идентификатор подразделения шаблона (для гарантии сохранности ширины шаблона).
-    /// </summary>
-    public Guid DepartmentId { get; private set; }
-
-    // Для EF-материализации
-    protected TemplatePart() { }
-
     protected TemplatePart(TemplatePartType type, string fileName, byte[] fileContent, Guid departmentId)
     {
         if (string.IsNullOrWhiteSpace(fileName))
@@ -68,6 +43,33 @@ public abstract class TemplatePart
 
         DepartmentId = departmentId;
     }
+
+    // Для EF-материализации
+    protected TemplatePart()
+    {
+    }
+
+    public Guid Id { get; protected set; }
+
+    /// <summary>
+    /// Имя файла шаблона для отображения в интерфейсе (без пути).
+    /// </summary>
+    public string FileName { get; protected set; } = null!;
+
+    /// <summary>
+    /// Байтовый массив содержимого файла шаблона (для хранения в БД).
+    /// </summary>
+    public byte[] FileContent { get; protected internal set; } = null!;
+
+    /// <summary>
+    /// Тип части шаблона (используется как дискриминатор в БД).
+    /// </summary>
+    public TemplatePartType Type { get; private set; }
+
+    /// <summary>
+    /// Идентификатор подразделения шаблона (для гарантии сохранности ширины шаблона).
+    /// </summary>
+    public Guid DepartmentId { get; private set; }
 
     /// <summary>
     /// Возвращает true, если расширение файла-шаблона разрешено.
