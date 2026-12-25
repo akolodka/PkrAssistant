@@ -1,4 +1,6 @@
 using System;
+using System.Collections.Generic;
+using System.IO;
 
 namespace PkrAssistant.Domain.Templates;
 
@@ -7,6 +9,10 @@ namespace PkrAssistant.Domain.Templates;
 /// </summary>
 public abstract class TemplatePart
 {
+    private static readonly HashSet<string> _allowedExtensions = new(
+        new[] { ".xlsx", ".docx" },
+        StringComparer.OrdinalIgnoreCase);
+
     public Guid Id { get; protected set; }
 
     /// <summary>
@@ -61,6 +67,21 @@ public abstract class TemplatePart
         FileContent = fileContent;
 
         DepartmentId = departmentId;
+    }
+
+    /// <summary>
+    /// Возвращает true, если расширение файла-шаблона разрешено.
+    /// </summary>
+    public bool HasValidExtension()
+    {
+        if (string.IsNullOrWhiteSpace(FileName))
+        {
+            return false;
+        }
+
+        var extension = Path.GetExtension(FileName);
+
+        return _allowedExtensions.Contains(extension);
     }
 
     public override string ToString()
