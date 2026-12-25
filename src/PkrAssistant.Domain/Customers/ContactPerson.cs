@@ -7,34 +7,10 @@ namespace PkrAssistant.Domain.Customers;
 /// </summary>
 public class ContactPerson
 {
-    public Guid Id { get; private set; }
-
-    public string Name { get; private set; }
-
-    /// <summary>
-    /// Номер телефона в международном формате +7XXXXXXXXXX (без пробелов и дефисов).
-    /// </summary>
-    public string Phone { get; private set; }
-
-    public string? Email { get; private set; }
-
-    /// <summary>
-    /// Заметка о контактном лице.
-    /// </summary>
-    public string? Note { get; private set; }
-
-    /// <summary>
-    /// Является ли контактное лицо приоритетным для связи.
-    /// </summary>
-    public bool IsPriorityContact { get; private set; }
-
-    // Для EF
-    private ContactPerson() {}
-
     public ContactPerson(
-        string name, 
-        string phone, 
-        string? email = null, 
+        string name,
+        string phone,
+        string? email = null,
         bool isPriorityContact = false,
         string? note = null)
     {
@@ -42,7 +18,7 @@ public class ContactPerson
         {
             throw new ArgumentException("Имя контактного лица не может быть пустым", nameof(name));
         }
-        
+
         if (string.IsNullOrWhiteSpace(phone))
         {
             throw new ArgumentException("Номер телефона контактного лица не может быть пустым", nameof(phone));
@@ -65,19 +41,45 @@ public class ContactPerson
 
         // Нормализация: привести номер к +7
         Phone = cleanPhone.StartsWith("8")
-            ? "+7" + cleanPhone.Substring(1) 
+            ? "+7" + cleanPhone.Substring(1)
             : cleanPhone;
 
         Email = string.IsNullOrWhiteSpace(email)
-            ? null 
+            ? null
             : email.Trim();
 
         IsPriorityContact = isPriorityContact;
 
         Note = string.IsNullOrWhiteSpace(note)
-            ? null 
+            ? null
             : note.Trim();
     }
+
+    // Для EF-материализации
+    private ContactPerson()
+    {
+    }
+
+    public Guid Id { get; private set; }
+
+    public string Name { get; private set; } = null!;
+
+    /// <summary>
+    /// Номер телефона в международном формате +7XXXXXXXXXX (без пробелов и дефисов).
+    /// </summary>
+    public string Phone { get; private set; } = null!;
+
+    public string? Email { get; private set; }
+
+    /// <summary>
+    /// Заметка о контактном лице.
+    /// </summary>
+    public string? Note { get; private set; }
+
+    /// <summary>
+    /// Является ли контактное лицо приоритетным для связи.
+    /// </summary>
+    public bool IsPriorityContact { get; private set; }
 
     /// <summary>
     /// Проверяет, что номер телефона соответствует формату +7XXXXXXXXXX или 8XXXXXXXXXX.

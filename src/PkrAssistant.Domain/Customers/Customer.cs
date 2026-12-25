@@ -9,39 +9,9 @@ namespace PkrAssistant.Domain.Customers;
 /// </summary>
 public class Customer
 {
-    public Guid Id { get; private set; }
-
-    /// <summary>
-    /// Сокращённая форма наименования юридического лица: ООО «Рога и копыта».
-    /// </summary>
-    public string ShortName { get; private set; }
-
-    /// <summary>
-    /// Полная форма наименования юридического лица: Общество с ограниченной ответственностью «Рога и копыта».
-    /// </summary>
-    public string FullName { get; private set; }
-
-    /// <summary>
-    /// ИНН юридического лица (10 или 12 цифр).
-    /// </summary>
-    public string Inn { get; private set; }
-
-    /// <summary>
-    /// Юридический адрес.
-    /// </summary>
-    public string LegalAddress { get; private set; }
-
-    /// <summary>
-    /// Список контактных лиц внутри организации.
-    /// </summary>
-    public ICollection<ContactPerson> ContactPersons { get; private set; }
-
-    // Для EF
-    private Customer() {}
-
     public Customer(
-        string shortName, 
-        string inn, 
+        string shortName,
+        string inn,
         string legalAddress,
         string? fullname = null)
     {
@@ -72,7 +42,7 @@ public class Customer
         ShortName = shortName.Trim();
 
         FullName = string.IsNullOrWhiteSpace(fullname)
-            ? shortName.Trim()  
+            ? shortName.Trim()
             : fullname.Trim();
 
         Inn = cleanInn;
@@ -80,6 +50,38 @@ public class Customer
 
         ContactPersons = new List<ContactPerson>();
     }
+
+    // Для EF-материализации
+    private Customer()
+    {
+    }
+
+    public Guid Id { get; private set; }
+
+    /// <summary>
+    /// Сокращённая форма наименования юридического лица: ООО «Рога и копыта».
+    /// </summary>
+    public string ShortName { get; private set; } = null!;
+
+    /// <summary>
+    /// Полная форма наименования юридического лица: Общество с ограниченной ответственностью «Рога и копыта».
+    /// </summary>
+    public string FullName { get; private set; } = null!;
+
+    /// <summary>
+    /// ИНН юридического лица (10 или 12 цифр).
+    /// </summary>
+    public string Inn { get; private set; } = null!;
+
+    /// <summary>
+    /// Юридический адрес.
+    /// </summary>
+    public string LegalAddress { get; private set; } = null!;
+
+    /// <summary>
+    /// Список контактных лиц внутри организации.
+    /// </summary>
+    public ICollection<ContactPerson> ContactPersons { get; private set; } = null!;
 
     /// <summary>
     /// Проверяет, что ИНН соответствует формату 10 или 12 цифр.
