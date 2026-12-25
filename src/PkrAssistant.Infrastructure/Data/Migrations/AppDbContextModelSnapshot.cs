@@ -52,7 +52,7 @@ namespace PkrAssistant.Infrastructure.Data.Migrations
                     b.ToTable("verifiers", (string)null);
                 });
 
-            modelBuilder.Entity("PkrAssistant.Infrastructure.Data.Entities.ProtocolFormEntity", b =>
+            modelBuilder.Entity("PkrAssistant.Domain.Protocols.ProtocolForm", b =>
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
