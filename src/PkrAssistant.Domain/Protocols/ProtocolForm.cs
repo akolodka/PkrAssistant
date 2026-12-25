@@ -5,19 +5,19 @@ namespace PkrAssistant.Domain.Protocols;
 /// <summary>
 /// Форма протокола поверки для заполнения поверителем.
 /// </summary>
-public class ProtocolForm 
+public class ProtocolForm
 {
-    public Guid Id { get; }
+    public Guid Id { get; private set; }
 
     /// <summary>
     /// Наименование формы протокола поверки.
     /// </summary>
-    public string Name { get; } = string.Empty;
+    public string Name { get; private set; } = null!;
 
     /// <summary>
     /// Идентификатор файла шаблона поверки.
     /// </summary>
-    public Guid TemplateFileId { get; }
+    public Guid TemplateFileId { get; private set; }
 
     /// <summary>
     /// Флаг состояния доступности формы протокола для работы.
@@ -27,7 +27,7 @@ public class ProtocolForm
     /// <summary>
     /// Дата создания формы протокола поверки.
     /// </summary>
-    public DateTime CreatedAt { get; }
+    public DateTime CreatedAt { get; private set; }
 
     /// <summary>
     /// Дата изменения формы протокола поверки.
@@ -35,7 +35,7 @@ public class ProtocolForm
     public DateTime UpdatedAt { get; private set; }
 
     public ProtocolForm(
-        string name, 
+        string name,
         Guid templateFileId)
     {
         if (string.IsNullOrWhiteSpace(name))
@@ -58,6 +58,11 @@ public class ProtocolForm
         UpdatedAt = DateTime.UtcNow;
     }
 
+    // Для EF-материализации
+    private ProtocolForm()
+    {
+    }
+
     // Для маппинга модели при восстановлении из БД
     private ProtocolForm(
         Guid id,
@@ -65,7 +70,7 @@ public class ProtocolForm
         Guid templateFileId,
         bool isActive,
         DateTime createdAt,
-        DateTime updatedAt) 
+        DateTime updatedAt)
     {
         Id = id;
 
