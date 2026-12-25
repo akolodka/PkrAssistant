@@ -1,6 +1,6 @@
 using System;
 
-namespace PkrAssistant.Application.Standards;
+namespace PkrAssistant.Domain.Standards;
 
 /// <summary>
 /// Комбинация единица измерений - разряд эталона.
@@ -8,7 +8,7 @@ namespace PkrAssistant.Application.Standards;
 public class UnitRankCombination
 {
     public Guid Id { get; private set; }
-    
+
     /// <summary>
     /// Идентификатор единицы измерений.
     /// </summary>
@@ -20,10 +20,10 @@ public class UnitRankCombination
     public Guid StandardRankId { get; private set; }
 
     // Для EF
-    private UnitRankCombination() {}
+    private UnitRankCombination() { }
 
     public UnitRankCombination(
-        Guid unitOfMeasurementId, 
+        Guid unitOfMeasurementId,
         Guid standardRankId)
     {
         if (unitOfMeasurementId == Guid.Empty)

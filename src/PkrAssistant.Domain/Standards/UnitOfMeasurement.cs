@@ -1,6 +1,6 @@
 using System;
 
-namespace PkrAssistant.Application.Standards;
+namespace PkrAssistant.Domain.Standards;
 
 /// <summary>
 /// Единица измерений физической величины.
@@ -15,11 +15,11 @@ public class UnitOfMeasurement
     public string Name { get; private set; }
 
     // Для EF
-    private UnitOfMeasurement() {}
+    private UnitOfMeasurement() { }
 
     public UnitOfMeasurement(string name)
     {
-        if(string.IsNullOrWhiteSpace(name))
+        if (string.IsNullOrWhiteSpace(name))
         {
             throw new ArgumentException("Наименование единицы величины не может быть пустым", nameof(name));
         }

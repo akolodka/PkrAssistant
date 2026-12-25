@@ -1,6 +1,6 @@
 using System;
 
-namespace PkrAssistant.Application.Standards;
+namespace PkrAssistant.Domain.Standards;
 
 /// <summary>
 /// Разряд эталона.
@@ -15,7 +15,7 @@ public class StandardRank
     public string Name { get; private set; }
 
     // Для EF
-    private StandardRank() {}
+    private StandardRank() { }
 
     public StandardRank(string name)
     {
