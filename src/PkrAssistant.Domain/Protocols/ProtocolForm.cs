@@ -63,38 +63,6 @@ public class ProtocolForm
     {
     }
 
-    // Для маппинга модели при восстановлении из БД
-    private ProtocolForm(
-        Guid id,
-        string name,
-        Guid templateFileId,
-        bool isActive,
-        DateTime createdAt,
-        DateTime updatedAt)
-    {
-        Id = id;
-
-        Name = name;
-        TemplateFileId = templateFileId;
-
-        IsActive = isActive;
-
-        CreatedAt = createdAt;
-        UpdatedAt = updatedAt;
-    }
-
-    // Для маппинга модели при восстановлении из БД
-    public static ProtocolForm FromPersistence(
-        Guid id,
-        string name,
-        Guid templateFileId,
-        bool isActive,
-        DateTime createdAt,
-        DateTime updatedAt)
-    {
-        return new ProtocolForm(id, name, templateFileId, isActive, createdAt, updatedAt);
-    }
-
     /// <summary>
     /// Переводит форму протокола поверки в архивное состояние.
     /// </summary>
