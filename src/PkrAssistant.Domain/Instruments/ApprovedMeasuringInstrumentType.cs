@@ -7,46 +7,6 @@ namespace PkrAssistant.Domain.Instruments;
 /// </summary>
 public class ApprovedMeasuringInstrumentType
 {
-    public Guid Id { get; private set; }
-
-    /// <summary>
-    /// Уникальный регистрационный номер, присвоенный при утверждении типа средства измерений.
-    /// </summary>
-    public string RegistrationNumber { get; private set; }
-
-    /// <summary>
-    /// Тип средства измерений.
-    /// </summary>
-    public string TypeName { get; private set; }
-
-    /// <summary>
-    /// Полное наименование средства измерений.
-    /// </summary>
-    public string FullName { get; private set; }
-
-    /// <summary>
-    /// Межповерочный интервал в годах (может отличаться для конкретного экземпляра средства измерений).
-    /// </summary>
-    public int? VerificationIntervalYears { get; private set; }
-
-    /// <summary>
-    /// Шифр и наименование методики поверки типа средства измерений.
-    /// </summary>
-    public string VerificationMethodName { get; private set; }
-
-    /// <summary>
-    /// Дата начала срока действия свидетельства об утверждении типа средства измерений.
-    /// </summary>
-    public DateOnly ApprovalValidFrom { get; private set; }
-
-    /// <summary>
-    /// Дата окончания срока действия свидетельства об утверждении типа средства измерений.
-    /// </summary>
-    public DateOnly ApprovalExpiryDate { get; private set; }
-
-    // Для EF
-    private ApprovedMeasuringInstrumentType() { }
-
     public ApprovedMeasuringInstrumentType(
         string registrationNumber,
         string typeName,
@@ -93,4 +53,46 @@ public class ApprovedMeasuringInstrumentType
         ApprovalValidFrom = approvalValidFrom;
         ApprovalExpiryDate = approvalExpiryDate;
     }
+
+    // Для EF-материализации
+    private ApprovedMeasuringInstrumentType()
+    {
+    }
+
+    public Guid Id { get; private set; }
+
+    /// <summary>
+    /// Уникальный регистрационный номер, присвоенный при утверждении типа средства измерений.
+    /// </summary>
+    public string RegistrationNumber { get; private set; } = null!;
+
+    /// <summary>
+    /// Тип средства измерений.
+    /// </summary>
+    public string TypeName { get; private set; } = null!;
+
+    /// <summary>
+    /// Полное наименование средства измерений.
+    /// </summary>
+    public string FullName { get; private set; } = null!;
+
+    /// <summary>
+    /// Межповерочный интервал в годах (может отличаться для конкретного экземпляра средства измерений).
+    /// </summary>
+    public int? VerificationIntervalYears { get; private set; }
+
+    /// <summary>
+    /// Шифр и наименование методики поверки типа средства измерений.
+    /// </summary>
+    public string VerificationMethodName { get; private set; } = null!;
+
+    /// <summary>
+    /// Дата начала срока действия свидетельства об утверждении типа средства измерений.
+    /// </summary>
+    public DateOnly ApprovalValidFrom { get; private set; }
+
+    /// <summary>
+    /// Дата окончания срока действия свидетельства об утверждении типа средства измерений.
+    /// </summary>
+    public DateOnly ApprovalExpiryDate { get; private set; }
 }

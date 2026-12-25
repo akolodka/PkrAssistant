@@ -7,36 +7,6 @@ namespace PkrAssistant.Domain.Instruments;
 /// </summary>
 public class MeasuringInstrument
 {
-    public Guid Id { get; private set; }
-
-    /// <summary>
-    /// Заводской номер средства измерений.
-    /// </summary>
-    public string SerialNumber { get; private set; }
-
-    /// <summary>
-    /// Идентификатор утверждённого типа средства измерений.
-    /// </summary>
-    public Guid ApprovedMeasuringInstrumentTypeId { get; private set; }
-
-    /// <summary>
-    /// Наименование модификации средства измерений.
-    /// </summary>
-    public string? ModificationName { get; private set; }
-
-    /// <summary>
-    /// Состав средства измерений (измерительные блоки).
-    /// </summary>
-    public string? Composition { get; private set; }
-
-    /// <summary>
-    /// Межповерочный интервал в годах.
-    /// </summary>
-    public int VerificationIntervalYears { get; private set; }
-
-    // Для EF
-    private MeasuringInstrument() { }
-
     public MeasuringInstrument(
         string serialNumber,
         Guid approvedMeasuringInstrumentTypeId,
@@ -64,14 +34,46 @@ public class MeasuringInstrument
 
         ApprovedMeasuringInstrumentTypeId = approvedMeasuringInstrumentTypeId;
 
-        ModificationName = (string.IsNullOrWhiteSpace(modificationName))
+        ModificationName = string.IsNullOrWhiteSpace(modificationName)
             ? null
             : modificationName.Trim();
 
-        Composition = (string.IsNullOrWhiteSpace(composition))
+        Composition = string.IsNullOrWhiteSpace(composition)
             ? null
             : composition.Trim();
 
         VerificationIntervalYears = verificationIntervalYears;
     }
+
+    // Для EF-материализации
+    private MeasuringInstrument()
+    {
+    }
+
+    public Guid Id { get; private set; }
+
+    /// <summary>
+    /// Заводской номер средства измерений.
+    /// </summary>
+    public string SerialNumber { get; private set; } = null!;
+
+    /// <summary>
+    /// Идентификатор утверждённого типа средства измерений.
+    /// </summary>
+    public Guid ApprovedMeasuringInstrumentTypeId { get; private set; }
+
+    /// <summary>
+    /// Наименование модификации средства измерений.
+    /// </summary>
+    public string? ModificationName { get; private set; }
+
+    /// <summary>
+    /// Состав средства измерений (измерительные блоки).
+    /// </summary>
+    public string? Composition { get; private set; }
+
+    /// <summary>
+    /// Межповерочный интервал в годах.
+    /// </summary>
+    public int VerificationIntervalYears { get; private set; }
 }
