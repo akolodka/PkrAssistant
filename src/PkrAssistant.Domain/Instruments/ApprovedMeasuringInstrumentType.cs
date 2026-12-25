@@ -1,6 +1,6 @@
 using System;
 
-namespace PkrAssistant.Application.Instruments;
+namespace PkrAssistant.Domain.Instruments;
 
 /// <summary>
 /// Утверждённый тип средства измерений.
@@ -45,14 +45,14 @@ public class ApprovedMeasuringInstrumentType
     public DateOnly ApprovalExpiryDate { get; private set; }
 
     // Для EF
-    private ApprovedMeasuringInstrumentType() {}
+    private ApprovedMeasuringInstrumentType() { }
 
     public ApprovedMeasuringInstrumentType(
-        string registrationNumber, 
+        string registrationNumber,
         string typeName,
         string fullName,
         string verificationMethodName,
-        DateOnly approvalValidFrom, 
+        DateOnly approvalValidFrom,
         DateOnly approvalExpiryDate,
         int? verificationIntervalYears = null)
     {
@@ -73,7 +73,7 @@ public class ApprovedMeasuringInstrumentType
 
         if (string.IsNullOrWhiteSpace(verificationMethodName))
         {
-            throw new ArgumentException("Наименование методики поверки не может быть пустым", nameof(verificationMethodName)); 
+            throw new ArgumentException("Наименование методики поверки не может быть пустым", nameof(verificationMethodName));
         }
 
         if (approvalValidFrom > approvalExpiryDate)

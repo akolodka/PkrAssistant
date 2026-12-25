@@ -1,6 +1,6 @@
 using System;
 
-namespace PkrAssistant.Application.Instruments;
+namespace PkrAssistant.Domain.Instruments;
 
 /// <summary>
 /// Конкретное средство измерений.
@@ -35,10 +35,10 @@ public class MeasuringInstrument
     public int VerificationIntervalYears { get; private set; }
 
     // Для EF
-    private MeasuringInstrument() {}
+    private MeasuringInstrument() { }
 
     public MeasuringInstrument(
-        string serialNumber, 
+        string serialNumber,
         Guid approvedMeasuringInstrumentTypeId,
         int verificationIntervalYears,
         string? modificationName = null,
@@ -64,8 +64,8 @@ public class MeasuringInstrument
 
         ApprovedMeasuringInstrumentTypeId = approvedMeasuringInstrumentTypeId;
 
-        ModificationName = (string.IsNullOrWhiteSpace(modificationName)) 
-            ? null 
+        ModificationName = (string.IsNullOrWhiteSpace(modificationName))
+            ? null
             : modificationName.Trim();
 
         Composition = (string.IsNullOrWhiteSpace(composition))
